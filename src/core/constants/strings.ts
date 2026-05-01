@@ -1,0 +1,15 @@
+export const AUTH_STRINGS = {
+  welcomeBack: 'Welcome back!',
+  createAccount: 'Create your account',
+  email: 'Email',
+  password: 'Password',
+  fullName: 'Full name',
+  signIn: 'Sign In',
+  signUp: 'Sign Up',
+  continueWithGoogle: 'Continue with Google',
+  noAccount: "Don't have an account?",
+  hasAccount: 'Already have an account?',
+  chooseRole: 'Choose your role',
+  student: 'Student',
+  teacher: 'Teacher',
+} as const;

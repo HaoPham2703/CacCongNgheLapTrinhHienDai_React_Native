@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>StudyGo - Learning App UI</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #b9b1f5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .showcase {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* ---------- Phone frame ---------- */
+  .phone {
+    width: 280px;
+    background: #ffffff;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(60, 40, 120, 0.35),
+                0 10px 25px -10px rgba(60, 40, 120, 0.25);
+    position: relative;
+    color: #1f1b2e;
+  }
+  .phone.tall { transform: translateY(-30px); }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px 6px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .status-bar .icons { display: flex; gap: 5px; align-items: center; }
+  .status-bar .icons span {
+    display: inline-block;
+    width: 14px; height: 10px;
+    background: #1f1b2e;
+    border-radius: 2px;
+  }
+  .status-bar .icons .battery { width: 22px; height: 11px; border-radius: 3px; }
+
+  /* ---------- Phone 1: Onboarding ---------- */
+  .phone-1 {
+    background: linear-gradient(180deg, #ffe8d6 0%, #f3d9ff 45%, #ffffff 100%);
+  }
+  .brand {
+    text-align: center;
+    padding: 18px 0 14px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #6b3df5;
+    letter-spacing: -0.3px;
+  }
+  .brand::before {
+    content: "✦ ";
+    color: #6b3df5;
+  }
+  .hero-img {
+    margin: 0 22px;
+    height: 230px;
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 30% 30%, #f0c4ff 0%, transparent 60%),
+      linear-gradient(135deg, #c89aff 0%, #a378ff 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img::after {
+    content: "🎧";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 110px;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,.15));
+  }
+  .float-tag {
+    position: absolute;
+    background: #fff;
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(60,40,120,.15);
+    line-height: 1.3;
+  }
+  .float-tag.left {
+    bottom: 14px; left: 8px;
+    background: #ff8a5b; color: #fff;
+  }
+  .float-tag.right {
+    top: 90px; right: 8px;
+    background: #ffd54a; color: #1f1b2e;
+  }
+  .emoji-bubble {
+    position: absolute;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 6px 14px rgba(60,40,120,.18);
+    top: 80px; left: -8px;
+  }
+  .emoji-bubble.b2 { top: auto; bottom: 0; left: auto; right: -6px; background: #ffd54a; }
+
+  .headline {
+    text-align: center;
+    margin-top: 28px;
+    padding: 0 24px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .headline em {
+    font-family: 'Brush Script MT', cursive;
+    font-style: italic;
+    font-weight: 400;
+    color: #6b3df5;
+    font-size: 28px;
+  }
+  .subtext {
+    text-align: center;
+    padding: 12px 32px 0;
+    font-size: 11px;
+    color: #6b6580;
+    line-height: 1.5;
+  }
+  .continue-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 22px 0 28px;
+  }
+  .continue-btn {
+    background: #6b3df5;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 28px 14px 18px;
+    font-weight: 600;
+    font-size: 13px;
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(107, 61, 245, 0.35);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .continue-btn:hover {
+    transform: translateY(-2px);
+    background: #5a2ee6;
+    box-shadow: 0 12px 26px rgba(107, 61, 245, 0.45);
+  }
+  .continue-btn .check {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; color: #6b3df5;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800;
+  }
+  .arrow { color: #b8a9ff; font-weight: 700; font-size: 18px; }
+  .arrow.dark { color: #6b3df5; }
+
+  /* ---------- Phone 2: Dashboard ---------- */
+  .phone-2 .status-bar { padding-top: 14px; }
+  .top-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 22px 18px;
+  }
+  .user { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, #ffb88c, #ff7a59);
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+  }
+  .user-name { font-size: 13px; font-weight: 700; }
+  .user-name small { display:block; font-size: 9px; color: #6b3df5; font-weight: 500; }
+  .top-icons { display: flex; gap: 8px; }
+  .icon-btn {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #f0ebff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; cursor: pointer;
+    transition: background .2s;
+  }
+  .icon-btn:hover { background: #e0d4ff; }
+
+  .greeting {
+    padding: 0 22px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .greeting-sub {
+    padding: 6px 22px 0;
+    font-size: 10px;
+    color: #6b6580;
+  }
+  .tabs {
+    display: flex; gap: 8px;
+    padding: 16px 22px 12px;
+    overflow: hidden;
+  }
+  .tab {
+    padding: 7px 14px;
+    border-radius: 18px;
+    background: #f4f1fb;
+    font-size: 10px;
+    font-weight: 600;
+    color: #6b6580;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .2s;
+  }
+  .tab.active { background: #6b3df5; color: #fff; }
+  .tab:hover:not(.active) { background: #e7dfff; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 22px;
+  }
+  .stat-card {
+    border-radius: 18px;
+    padding: 14px;
+    height: 92px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform .2s;
+    cursor: pointer;
+  }
+  .stat-card:hover { transform: translateY(-3px); }
+  .stat-card .ic {
+    width: 28px; height: 28px; border-radius: 9px;
+    background: rgba(255,255,255,.55);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .stat-card h4 { font-size: 10px; font-weight: 600; color: #5d4a3e; }
+  .stat-card .val { font-size: 16px; font-weight: 800; color: #2a1f17; }
+  .c-orange { background: #ffd9c2; }
+  .c-blue   { background: #cfe2ff; }
+  .c-green  { background: #cdeccd; }
+  .c-yellow { background: #ffeaa3; }
+
+  .section-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 22px 10px;
+  }
+  .section-row h3 { font-size: 13px; font-weight: 700; }
+  .section-row a { font-size: 10px; color: #6b3df5; text-decoration: none; font-weight: 600; }
+
+  .complete-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    padding: 0 22px;
+  }
+  .mini-card {
+    background: #fff;
+    border: 1px solid #ece7f7;
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .mini-card .head {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; margin-bottom: 8px;
+  }
+  .mini-card .head .dot {
+    width: 18px; height: 18px; border-radius: 6px;
+    background: #f0ebff; display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+  }
+  .mini-list { display: flex; flex-direction: column; gap: 5px; }
+  .mini-list span {
+    font-size: 9px; color: #4d4660;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .mini-list span::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: #6b3df5;
+  }
+  .pill {
+    background: #ffd9c2; color: #c14a1c;
+    padding: 3px 10px; border-radius: 10px;
+    font-size: 9px; font-weight: 600;
+    display: inline-block; margin-bottom: 4px;
+  }
+  .pill.blue { background: #cfe2ff; color: #2a52b3; }
+
+  .bottom-nav {
+    position: relative;
+    margin-top: 18px;
+    padding: 14px 24px 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid #f0ebff;
+  }
+  .nav-icon {
+    width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    color: #b9b1c8; font-size: 14px;
+    cursor: pointer; transition: color .2s;
+  }
+  .nav-icon:hover { color: #6b3df5; }
+  .nav-icon.active { color: #6b3df5; }
+  .fab {
+    position: absolute;
+    top: -22px; left: 50%; transform: translateX(-50%);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #6b3df5;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 300;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(107,61,245,.45);
+    transition: transform .2s;
+  }
+  .fab:hover { transform: translateX(-50%) scale(1.08); }
+
+  /* ---------- Phone 3: Course Detail ---------- */
+  .phone-3 { background: #fff; }
+  .cover {
+    height: 130px;
+    background: linear-gradient(180deg, #d4d4d4 0%, #b3b3b3 100%);
+    position: relative;
+  }
+  .cover::before {
+    content: "";
+    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 4px; border-radius: 4px; background: #1f1b2e;
+  }
+  .course-icon {
+    width: 76px; height: 76px; border-radius: 50%;
+    background: #ddd0ff; color: #6b3df5;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    margin: -38px auto 0;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 20px rgba(107,61,245,.2);
+  }
+  .course-title {
+    text-align: center;
+    font-size: 18px; font-weight: 700;
+    margin-top: 12px;
+  }
+  .course-handle {
+    text-align: center;
+    font-size: 11px; color: #6b6580;
+    margin-bottom: 18px;
+  }
+  .info-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; padding: 0 22px;
+  }
+  .info-card {
+    border-radius: 16px; padding: 12px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .info-card .ic-row {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 10px; font-weight: 600; color: #5d4a3e;
+  }
+  .info-card .ic {
+    width: 22px; height: 22px; border-radius: 7px;
+    background: rgba(255,255,255,.6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+  }
+  .info-card .v { font-size: 13px; font-weight: 700; color: #2a1f17; }
+
+  .desc {
+    padding: 18px 22px 0;
+  }
+  .desc h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .desc p {
+    font-size: 10px; color: #6b6580; line-height: 1.6;
+  }
+  .desc p .more { color: #6b3df5; font-weight: 600; cursor: pointer; }
+  .goals { padding: 14px 22px 0; }
+  .goals h4 { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .goals ul { list-style: none; }
+  .goals li {
+    font-size: 10px; color: #4d4660; padding: 3px 0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .goals li::before {
+    content: ""; width: 5px; height: 5px; border-radius: 50%;
+    background: #4cc36b; flex-shrink: 0;
+  }
+  .goals li.muted { color: #b8b0c8; }
+  .goals li.muted::before { background: #d8d2e8; }
+
+  .buy-btn {
+    margin: 22px 22px 24px;
+    background: #6b3df5;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 14px;
+    width: calc(100% - 44px);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(107,61,245,.4);
+    transition: all .2s;
+  }
+  .buy-btn:hover { background: #5a2ee6; transform: translateY(-2px); }
+
+  .home-indicator {
+    width: 110px; height: 4px; border-radius: 4px;
+    background: #1f1b2e;
+    margin: 0 auto 10px;
+  }
+
+  /* ---------- Phone 4 & 5: Auth screens ---------- */
+  .phone-auth {
+    background: linear-gradient(180deg, #ffe8d6 0%, #f3d9ff 50%, #ffffff 100%);
+    padding-bottom: 18px;
+  }
+  .auth-hero {
+    margin: 6px 22px 0;
+    height: 150px;
+    border-radius: 22px;
+    background:
+      radial-gradient(circle at 70% 30%, #ffd6a5 0%, transparent 55%),
+      linear-gradient(135deg, #c89aff 0%, #8a5cff 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .auth-hero::after {
+    content: "🎓";
+    position: absolute;
+    font-size: 56px;
+    right: 18px; bottom: 14px;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.15));
+  }
+  .auth-hero::before {
+    content: "✦";
+    position: absolute;
+    top: 16px; left: 18px;
+    color: #fff;
+    font-size: 22px;
+    opacity: 0.85;
+  }
+  .auth-title {
+    text-align: center;
+    margin: 22px 24px 4px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #1f1b2e;
+  }
+  .auth-title em {
+    font-style: italic;
+    color: #6b3df5;
+    font-weight: 800;
+  }
+  .auth-sub {
+    text-align: center;
+    margin: 0 30px 18px;
+    font-size: 11px;
+    color: #6c6582;
+    line-height: 1.45;
+  }
+  .auth-form { padding: 0 22px; }
+  .field {
+    background: #fff;
+    border: 1px solid #ece6f5;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 6px rgba(60,40,120,0.04);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .field:hover { border-color: #d6c8f5; }
+  .field:focus-within {
+    border-color: #6b3df5;
+    box-shadow: 0 0 0 3px rgba(107,61,245,0.12);
+  }
+  .field .f-ic {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    background: #f3eeff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .field .f-body { flex: 1; }
+  .field label {
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    color: #9991ad;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .field input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f1b2e;
+    background: transparent;
+    font-family: inherit;
+    padding: 1px 0;
+  }
+  .field .toggle-eye {
+    cursor: pointer;
+    color: #9991ad;
+    font-size: 14px;
+  }
+  .row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 4px 14px;
+    font-size: 10px;
+  }
+  .remember { display: flex; align-items: center; gap: 6px; color: #6c6582; font-weight: 500; }
+  .remember .box {
+    width: 13px; height: 13px;
+    border-radius: 4px;
+    background: #6b3df5;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px;
+  }
+  .forgot { color: #6b3df5; font-weight: 700; text-decoration: none; }
+  .auth-btn {
+    width: 100%;
+    border: none;
+    background: #1f1b2e;
+    color: #fff;
+    padding: 13px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+    box-shadow: 0 8px 18px -8px rgba(31,27,46,0.6);
+  }
+  .auth-btn:hover { background: #6b3df5; transform: translateY(-2px); box-shadow: 0 12px 22px -10px rgba(107,61,245,0.6); }
+  .auth-btn .check {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: #6b3df5;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+  }
+  .divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 14px 0 12px;
+    font-size: 10px; color: #9991ad; font-weight: 600;
+  }
+  .divider::before, .divider::after {
+    content: ""; flex: 1; height: 1px; background: #ece6f5;
+  }
+  .socials { display: flex; gap: 10px; }
+  .social-btn {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #ece6f5;
+    border-radius: 12px;
+    padding: 9px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 11px; font-weight: 600;
+    color: #1f1b2e;
+    cursor: pointer;
+    transition: border-color .2s, transform .15s, background .2s;
+  }
+  .social-btn:hover { border-color: #6b3df5; transform: translateY(-1px); background: #faf7ff; }
+  .auth-footer {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 11px;
+    color: #6c6582;
+  }
+  .auth-footer a { color: #6b3df5; font-weight: 700; text-decoration: none; }
+  .auth-footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<div class="showcase">
+
+  <!-- ============= PHONE 1 ============= -->
+  <div class="phone phone-1">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="icons"><span style="width:14px;"></span><span style="width:12px;"></span><span class="battery"></span></div>
+    </div>
+    <div class="brand">StudyGo</div>
+    <div class="hero-img">
+      <div class="emoji-bubble">😊</div>
+      <div class="float-tag right">Your Productivity<br>Starts Here</div>
+      <div class="float-tag left">Your Productivity<br>Starts Here</div>
+      <div class="emoji-bubble b2">🍔</div>
+    </div>
+    <div class="headline">Thrilled to Join<br>Your <em>Learning<br>Journey!</em></div>
+    <p class="subtext">Excited to join your journey, making learning easy &amp; fun as reach goals together.</p>
+    <div class="continue-row">
+      <button class="continue-btn">
+        <span class="check">✓</span> Continue
+      </button>
+      <span class="arrow dark">›</span>
+      <span class="arrow">›</span>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+
+  <!-- ============= PHONE 2 ============= -->
+  <div class="phone phone-2 tall">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="icons"><span style="width:14px;"></span><span style="width:12px;"></span><span class="battery"></span></div>
+    </div>
+    <div class="top-bar">
+      <div class="user">
+        <div class="avatar"></div>
+        <div class="user-name">Ridoy <small>— Beginner</small></div>
+      </div>
+      <div class="top-icons">
+        <div class="icon-btn">🛒</div>
+        <div class="icon-btn">🔔</div>
+      </div>
+    </div>
+    <h1 class="greeting">Hi, Ready to Learn? 👋</h1>
+    <p class="greeting-sub">Continue streak and progress learning.</p>
+    <div class="tabs">
+      <div class="tab active">All</div>
+      <div class="tab">To Do</div>
+      <div class="tab">In Progress</div>
+      <div class="tab">Due</div>
+      <div class="tab">O</div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card c-orange">
+        <div class="ic">📋</div>
+        <div><h4>Tasks Today</h4><div class="val">10 <span style="font-size:9px;font-weight:600;">Tasks</span></div></div>
+      </div>
+      <div class="stat-card c-blue">
+        <div class="ic">📅</div>
+        <div><h4>In Progress</h4><div class="val">8 <span style="font-size:9px;font-weight:600;">Tasks</span></div></div>
+      </div>
+      <div class="stat-card c-green">
+        <div class="ic">✅</div>
+        <div><h4>Completed</h4><div class="val">23 <span style="font-size:9px;font-weight:600;">Tasks</span></div></div>
+      </div>
+      <div class="stat-card c-yellow">
+        <div class="ic">⏰</div>
+        <div><h4>Upcoming</h4><div class="val">5 <span style="font-size:9px;font-weight:600;">Tasks</span></div></div>
+      </div>
+    </div>
+    <div class="section-row">
+      <h3>Complet Task</h3>
+      <a href="#">See All</a>
+    </div>
+    <div class="complete-grid">
+      <div class="mini-card">
+        <div class="head"><div class="dot">📋</div> Tasks</div>
+        <div class="mini-list">
+          <span>English</span>
+          <span>Chemistry</span>
+          <span>Physics</span>
+        </div>
+      </div>
+      <div class="mini-card">
+        <div class="head"><div class="dot">📝</div> Notes</div>
+        <div>
+          <span class="pill">Math</span><br>
+          <span class="pill blue">Bangla</span>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-icon active">🏠</div>
+      <div class="nav-icon">💬</div>
+      <div class="fab">+</div>
+      <div class="nav-icon">📊</div>
+      <div class="nav-icon">👤</div>
+    </div>
+  </div>
+
+  <!-- ============= PHONE 3 ============= -->
+  <div class="phone phone-3">
+    <div class="cover"></div>
+    <div class="course-icon">✦</div>
+    <div class="course-title">English Lecture</div>
+    <div class="course-handle">@studygo</div>
+    <div class="info-grid">
+      <div class="info-card c-orange">
+        <div class="ic-row"><div class="ic">📖</div> Subject</div>
+        <div class="v">English</div>
+      </div>
+      <div class="info-card c-blue">
+        <div class="ic-row"><div class="ic">📚</div> Lesson</div>
+        <div class="v">18</div>
+      </div>
+      <div class="info-card c-orange">
+        <div class="ic-row"><div class="ic">👤</div> Techer Name</div>
+        <div class="v">Ridoy Ahmed</div>
+      </div>
+      <div class="info-card c-blue">
+        <div class="ic-row"><div class="ic">💰</div> Total Fee</div>
+        <div class="v">$1200/month</div>
+      </div>
+    </div>
+    <div class="desc">
+      <h4>Description</h4>
+      <p>This comprehensive English course is carefully designed to help learners develop strong, natural, and confident communication skills... <span class="more">Read More</span></p>
+    </div>
+    <div class="goals">
+      <h4>Course Goals</h4>
+      <ul>
+        <li>Build strong foundational English skills</li>
+        <li>Improve spoken English and confidence</li>
+        <li>Enhance listening and pronunciation abilities</li>
+        <li class="muted">Develop correct grammar usage</li>
+      </ul>
+    </div>
+    <button class="buy-btn">Buy Now</button>
+    <div class="home-indicator"></div>
+  </div>
+
+  <!-- ============= PHONE 4: LOGIN ============= -->
+  <div class="phone phone-auth">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="icons"><span style="width:14px;"></span><span style="width:12px;"></span><span class="battery"></span></div>
+    </div>
+    <div class="brand">StudyGo</div>
+    <div class="auth-hero"></div>
+    <h1 class="auth-title">Welcome <em>Back!</em></h1>
+    <p class="auth-sub">Sign in to continue your learning journey and pick up where you left off.</p>
+    <div class="auth-form">
+      <div class="field">
+        <div class="f-ic">✉️</div>
+        <div class="f-body">
+          <label>Email</label>
+          <input type="email" value="ridoy@studygo.com" />
+        </div>
+      </div>
+      <div class="field">
+        <div class="f-ic">🔒</div>
+        <div class="f-body">
+          <label>Password</label>
+          <input type="password" value="••••••••" />
+        </div>
+        <span class="toggle-eye">👁</span>
+      </div>
+      <div class="row-between">
+        <div class="remember"><span class="box">✓</span> Remember me</div>
+        <a class="forgot" href="#">Forgot Password?</a>
+      </div>
+      <button class="auth-btn"><span class="check">✓</span> Sign In</button>
+      <div class="divider">or continue with</div>
+      <div class="socials">
+        <button class="social-btn">G Google</button>
+        <button class="social-btn"> Apple</button>
+      </div>
+      <div class="auth-footer">Don't have an account? <a href="#">Sign Up</a></div>
+    </div>
+    <div class="home-indicator" style="margin-top:18px;"></div>
+  </div>
+
+  <!-- ============= PHONE 5: SIGN UP ============= -->
+  <div class="phone phone-auth tall">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="icons"><span style="width:14px;"></span><span style="width:12px;"></span><span class="battery"></span></div>
+    </div>
+    <div class="brand">StudyGo</div>
+    <div class="auth-hero"></div>
+    <h1 class="auth-title">Create Your <em>Account</em></h1>
+    <p class="auth-sub">Join thousands of learners and start mastering new skills today.</p>
+    <div class="auth-form">
+      <div class="field">
+        <div class="f-ic">👤</div>
+        <div class="f-body">
+          <label>Full Name</label>
+          <input type="text" value="Ridoy Ahmed" />
+        </div>
+      </div>
+      <div class="field">
+        <div class="f-ic">✉️</div>
+        <div class="f-body">
+          <label>Email</label>
+          <input type="email" placeholder="you@studygo.com" />
+        </div>
+      </div>
+      <div class="field">
+        <div class="f-ic">🔒</div>
+        <div class="f-body">
+          <label>Password</label>
+          <input type="password" value="••••••••" />
+        </div>
+        <span class="toggle-eye">👁</span>
+      </div>
+      <div class="row-between">
+        <div class="remember"><span class="box">✓</span> I agree to Terms</div>
+      </div>
+      <button class="auth-btn"><span class="check">✓</span> Sign Up</button>
+      <div class="divider">or sign up with</div>
+      <div class="socials">
+        <button class="social-btn">G Google</button>
+        <button class="social-btn"> Apple</button>
+      </div>
+      <div class="auth-footer">Already a member? <a href="#">Sign In</a></div>
+    </div>
+    <div class="home-indicator" style="margin-top:18px;"></div>
+  </div>
+
+</div>
+
+</body>
+</html>
